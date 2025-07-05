@@ -1,7 +1,6 @@
 package di
 
 import (
-	"fmt"
 	"github.com/gin-gonic/gin"
 	"github.com/golang-gosu/clear-skeleton/internal/config"
 	"github.com/golang-gosu/clear-skeleton/internal/delivery/http"
@@ -9,6 +8,7 @@ import (
 	"github.com/golang-gosu/clear-skeleton/internal/infrastructure/messaging/email"
 	"github.com/golang-gosu/clear-skeleton/internal/infrastructure/messaging/queue"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"log"
 )
 
 func InitRouter(
@@ -22,6 +22,8 @@ func InitRouter(
 	return rr.Router
 }
 
+// TODO: Note: Using net/smtp which is deprecated.
+// Consider migrating to github.com/emersion/go-smtp in the future.
 func newSMTPPool(cfg *config.Config) domain.EmailSender {
 	smtpPool, err := email.NewSMTPPool(
 		cfg.SMTP.Host,
@@ -32,7 +34,7 @@ func newSMTPPool(cfg *config.Config) domain.EmailSender {
 		cfg.SMTP.From,
 	)
 	if err != nil {
-		panic(fmt.Sprintf("warning: SMTP pool init failed: %v, emails will be dropped", err))
+		log.Printf("SMTP init failed: %v, falling back to NoopSender", err)
 		return email.NewNoopSender()
 	}
 

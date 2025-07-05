@@ -22,13 +22,12 @@ func NewAuthHandler(auth usecase.AuthService) *Auth {
 }
 
 func (h *Auth) Register(c *gin.Context) {
-	ctx := c.Request.Context()
 	req, ok := validation.BindAndValidate[authReq.RegisterRequest](c)
 	if !ok {
 		return
 	}
 
-	user, err := h.auth.Register(ctx, req.Username, req.Email, req.Password)
+	user, err := h.auth.Register(c.Request.Context(), req.Username, req.Email, req.Password)
 	if err != nil {
 		switch {
 		case errors.Is(err, domain.ErrEmailAlreadyInUse):
@@ -43,13 +42,12 @@ func (h *Auth) Register(c *gin.Context) {
 }
 
 func (h *Auth) Login(c *gin.Context) {
-	ctx := c.Request.Context()
 	req, ok := validation.BindAndValidate[authReq.LoginRequest](c)
 	if !ok {
 		return
 	}
 
-	tokens, err := h.auth.Login(ctx, req.Email, req.Password)
+	tokens, err := h.auth.Login(c.Request.Context(), req.Email, req.Password)
 	if err != nil {
 		wrapper.Error(c, http.StatusUnauthorized, i18n.KeyAuthInvalidCredentials)
 		return
@@ -59,13 +57,12 @@ func (h *Auth) Login(c *gin.Context) {
 }
 
 func (h *Auth) Refresh(c *gin.Context) {
-	ctx := c.Request.Context()
 	req, ok := validation.BindAndValidate[authReq.RefreshToken](c)
 	if !ok {
 		return
 	}
 
-	pair, err := h.auth.Refresh(ctx, req.RefreshToken)
+	pair, err := h.auth.Refresh(c.Request.Context(), req.RefreshToken)
 	if err != nil {
 		wrapper.Error(c, http.StatusUnauthorized, i18n.KeyAuthInvalidRefresh)
 		return
@@ -74,13 +71,12 @@ func (h *Auth) Refresh(c *gin.Context) {
 }
 
 func (h *Auth) Logout(c *gin.Context) {
-	ctx := c.Request.Context()
 	req, ok := validation.BindAndValidate[authReq.RefreshToken](c)
 	if !ok {
 		return
 	}
 
-	if err := h.auth.Logout(ctx, req.RefreshToken); err != nil {
+	if err := h.auth.Logout(c.Request.Context(), req.RefreshToken); err != nil {
 		wrapper.Error(c, http.StatusInternalServerError, err.Error())
 		return
 	}

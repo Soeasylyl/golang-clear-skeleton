@@ -14,3 +14,12 @@ type LoginRequest struct {
 type RefreshToken struct {
 	RefreshToken string `json:"refresh_token" validate:"required"`
 }
+
+type PasswordReset struct {
+	Email string `json:"email" validate:"required,email"`
+}
+
+type PasswordConfirm struct {
+	Token       string `json:"token" validate:"required"`
+	NewPassword string `json:"new_password" validate:"required,min=5"`
+}

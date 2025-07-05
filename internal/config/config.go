@@ -8,10 +8,11 @@ import (
 )
 
 type Config struct {
-	App      AppConfig
-	Database DatabaseConfig
-	JWT      JWTConfig
-	SMTP     SMTPConfig
+	App           AppConfig
+	Database      DatabaseConfig
+	JWT           JWTConfig
+	SMTP          SMTPConfig
+	PasswordReset PasswordResetConfig
 }
 
 type AppConfig struct {
@@ -40,9 +41,15 @@ type SMTPConfig struct {
 	Port        int    `env:"SMTP_PORT" envDefault:"587"`
 	User        string `env:"SMTP_USER" envDefault:""`
 	Pass        string `env:"SMTP_PASS" envDefault:""`
+	From        string `env:"SMTP_FROM" envDefault:"test@example.com"`
 	PoolSize    int    `env:"EMAIL_POOL_SIZE" envDefault:"20"`
 	QueueSize   int    `env:"EMAIL_QUEUE_SIZE" envDefault:"1000"`
 	WorkerCount int    `env:"EMAIL_WORKER_COUNT" envDefault:"50"`
+}
+
+type PasswordResetConfig struct {
+	TTL         time.Duration `env:"PASSWORD_RESET_TTL" envDefault:"2h"`
+	FrontendURL string        `env:"FRONTEND_URL" envDefault:"http://localhost:3000"`
 }
 
 func Load() (*Config, error) {
@@ -60,7 +67,9 @@ func Load() (*Config, error) {
 	if err := env.Parse(&cfg.SMTP); err != nil {
 		return nil, err
 	}
-
+	if err := env.Parse(&cfg.PasswordReset); err != nil {
+		return nil, err
+	}
 	if cfg.Database.URL == "" {
 		cfg.Database.URL = fmt.Sprintf(
 			"postgres://%s:%s@%s:%d/%s?sslmode=disable",

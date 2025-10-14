@@ -1,4 +1,4 @@
-FROM golang:1.24
+FROM golang:1.25
 
 # Отключаем VCS‑штампы
 ENV GOFLAGS="-buildvcs=false"

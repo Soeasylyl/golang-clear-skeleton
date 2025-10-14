@@ -1,8 +1,8 @@
 package di
 
 import (
+	"clear-skeleton/internal/config"
 	"github.com/gin-gonic/gin"
-	"github.com/golang-gosu/clear-skeleton/internal/config"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

@@ -1,15 +1,15 @@
 package auth
 
 import (
+	"clear-skeleton/i18n"
+	wrapper "clear-skeleton/internal/delivery/helpers"
+	"clear-skeleton/internal/delivery/helpers/validation"
+	authReq "clear-skeleton/internal/delivery/http/auth/requests"
+	authRes "clear-skeleton/internal/delivery/http/auth/resources"
+	domain "clear-skeleton/internal/domain/user"
+	"clear-skeleton/internal/usecase/auth"
 	"errors"
 	"github.com/gin-gonic/gin"
-	"github.com/golang-gosu/clear-skeleton/i18n"
-	wrapper "github.com/golang-gosu/clear-skeleton/internal/delivery/helpers"
-	"github.com/golang-gosu/clear-skeleton/internal/delivery/helpers/validation"
-	authReq "github.com/golang-gosu/clear-skeleton/internal/delivery/http/auth/requests"
-	authRes "github.com/golang-gosu/clear-skeleton/internal/delivery/http/auth/resources"
-	domain "github.com/golang-gosu/clear-skeleton/internal/domain/user"
-	"github.com/golang-gosu/clear-skeleton/internal/usecase/auth"
 	"net/http"
 )
 

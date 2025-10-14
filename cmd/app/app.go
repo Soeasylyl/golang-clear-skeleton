@@ -1,9 +1,9 @@
 package app
 
 import (
+	"clear-skeleton/internal/config"
+	"clear-skeleton/pkg/di"
 	"context"
-	"github.com/golang-gosu/clear-skeleton/internal/config"
-	"github.com/golang-gosu/clear-skeleton/pkg/di"
 	"log"
 	"os/signal"
 	"syscall"

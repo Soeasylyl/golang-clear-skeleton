@@ -1,7 +1,7 @@
 package auth
 
 import (
-	domain "github.com/golang-gosu/clear-skeleton/internal/domain/user"
+	domain "clear-skeleton/internal/domain/user"
 )
 
 type RegisterResponse struct {

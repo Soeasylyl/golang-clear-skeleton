@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
+	"clear-skeleton/internal/domain/user"
 )
 
 type PasswordResetService interface {
@@ -38,7 +38,7 @@ func (s *PasswordResetSrv) Request(ctx context.Context, email, baseURL string) e
 	}
 	// генерим токен
 	b := make([]byte, 32)
-	rand.Read(b)
+	_, _ = rand.Read(b)
 	token := base64.URLEncoding.EncodeToString(b)
 
 	pr := &domain.PasswordReset{

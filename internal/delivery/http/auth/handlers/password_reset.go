@@ -1,12 +1,12 @@
 package auth
 
 import (
-	"github.com/golang-gosu/clear-skeleton/internal/delivery/helpers/validation"
-	authReq "github.com/golang-gosu/clear-skeleton/internal/delivery/http/auth/requests"
+	"clear-skeleton/internal/delivery/helpers/validation"
+	authReq "clear-skeleton/internal/delivery/http/auth/requests"
 	"net/http"
 
+	"clear-skeleton/internal/usecase/auth"
 	"github.com/gin-gonic/gin"
-	"github.com/golang-gosu/clear-skeleton/internal/usecase/auth"
 )
 
 type PasswordResetHandler struct {

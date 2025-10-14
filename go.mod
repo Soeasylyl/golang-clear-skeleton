@@ -1,4 +1,4 @@
-module github.com/golang-gosu/clear-skeleton
+module clear-skeleton
 
 go 1.24.2
 

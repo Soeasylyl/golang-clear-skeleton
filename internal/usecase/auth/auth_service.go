@@ -1,9 +1,9 @@
 package usecase
 
 import (
+	"clear-skeleton/internal/domain/user"
+	userToken "clear-skeleton/internal/domain/user/token"
 	"context"
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
-	userToken "github.com/golang-gosu/clear-skeleton/internal/domain/user/token"
 	"time"
 )
 

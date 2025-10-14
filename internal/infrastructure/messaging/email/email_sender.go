@@ -3,8 +3,8 @@ package email
 import (
 	"context"
 
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
-	"github.com/golang-gosu/clear-skeleton/internal/infrastructure/messaging/queue"
+	"clear-skeleton/internal/domain/user"
+	"clear-skeleton/internal/infrastructure/messaging/queue"
 	"log"
 )
 

@@ -3,7 +3,7 @@ package user
 import (
 	"context"
 
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
+	"clear-skeleton/internal/domain/user"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

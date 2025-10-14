@@ -1,9 +1,9 @@
 package usecase
 
 import (
+	"clear-skeleton/internal/config"
+	"clear-skeleton/internal/domain/user/token"
 	"fmt"
-	"github.com/golang-gosu/clear-skeleton/internal/config"
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user/token"
 	"github.com/golang-jwt/jwt/v5"
 	"time"
 )

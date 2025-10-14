@@ -3,7 +3,7 @@ package di
 import (
 	"context"
 
-	"github.com/golang-gosu/clear-skeleton/internal/config"
+	"clear-skeleton/internal/config"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"log"
 	"time"

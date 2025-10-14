@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/golang-gosu/clear-skeleton/cmd/app"
+	"clear-skeleton/cmd/app"
 	"log"
 )
 

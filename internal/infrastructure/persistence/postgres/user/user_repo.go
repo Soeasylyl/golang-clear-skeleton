@@ -1,9 +1,9 @@
 package user
 
 import (
+	"clear-skeleton/internal/domain/user"
 	"context"
 	"errors"
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

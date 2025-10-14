@@ -1,11 +1,11 @@
 package http
 
 import (
+	"clear-skeleton/internal/config"
+	"clear-skeleton/internal/delivery/http/middleware"
+	domain "clear-skeleton/internal/domain/user"
+	"clear-skeleton/pkg/di/modules"
 	"github.com/gin-gonic/gin"
-	"github.com/golang-gosu/clear-skeleton/internal/config"
-	"github.com/golang-gosu/clear-skeleton/internal/delivery/http/middleware"
-	domain "github.com/golang-gosu/clear-skeleton/internal/domain/user"
-	"github.com/golang-gosu/clear-skeleton/pkg/di/modules"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

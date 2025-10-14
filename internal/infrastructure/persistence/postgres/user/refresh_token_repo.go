@@ -1,8 +1,8 @@
 package user
 
 import (
+	"clear-skeleton/internal/domain/user/token"
 	"context"
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user/token"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

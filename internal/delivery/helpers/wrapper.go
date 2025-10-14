@@ -1,8 +1,8 @@
 package helpers
 
 import (
+	"clear-skeleton/i18n"
 	"github.com/gin-gonic/gin"
-	"github.com/golang-gosu/clear-skeleton/i18n"
 	"net/http"
 )
 

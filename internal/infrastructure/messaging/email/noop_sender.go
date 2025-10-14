@@ -1,8 +1,8 @@
 package email
 
 import (
+	"clear-skeleton/internal/domain/user"
 	"context"
-	"github.com/golang-gosu/clear-skeleton/internal/domain/user"
 )
 
 type noopSender struct{}

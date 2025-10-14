@@ -1,11 +1,11 @@
 package validation
 
 import (
+	"clear-skeleton/i18n"
+	wrapper "clear-skeleton/internal/delivery/helpers"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
-	"github.com/golang-gosu/clear-skeleton/i18n"
-	wrapper "github.com/golang-gosu/clear-skeleton/internal/delivery/helpers"
 	"net/http"
 )
 

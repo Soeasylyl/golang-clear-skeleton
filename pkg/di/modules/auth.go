@@ -1,10 +1,10 @@
 package modules
 
 import (
-	"github.com/golang-gosu/clear-skeleton/internal/config"
-	auth "github.com/golang-gosu/clear-skeleton/internal/delivery/http/auth/handlers"
-	"github.com/golang-gosu/clear-skeleton/internal/infrastructure/persistence/postgres/user"
-	usecase "github.com/golang-gosu/clear-skeleton/internal/usecase/auth"
+	"clear-skeleton/internal/config"
+	auth "clear-skeleton/internal/delivery/http/auth/handlers"
+	"clear-skeleton/internal/infrastructure/persistence/postgres/user"
+	usecase "clear-skeleton/internal/usecase/auth"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
